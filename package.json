@@ -1,0 +1,18 @@
+{
+  "dependencies": {
+    "ejs": "^3.1.10",
+    "express": "^5.1.0",
+    "mysql2": "^3.15.3",
+    "nodemon": "^3.1.11"
+  },
+  "name": "Express_Cybersoft",
+  "version": "1.0.0",
+  "main": "index.js",
+  "repository": "https://github.com/Tai874vn/Express_Cybersoft.git",
+  "author": "Tai874vn <135409751+Tai874vn@users.noreply.github.com>",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "start": "node --watch index.js"
+  }
+}

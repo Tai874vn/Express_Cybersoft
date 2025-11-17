@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Restaurants - Food Restaurant API</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #f5f5f5;
+      padding: 20px;
+    }
+
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    header {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      padding: 30px;
+      border-radius: 10px;
+      margin-bottom: 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    header h1 {
+      font-size: 2em;
+    }
+
+    .back-button {
+      padding: 10px 20px;
+      background: white;
+      color: #667eea;
+      text-decoration: none;
+      border-radius: 5px;
+      font-weight: bold;
+    }
+
+    .restaurants-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 25px;
+    }
+
+    .restaurant-card {
+      background: white;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .restaurant-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+    }
+
+    .restaurant-image {
+      width: 100%;
+      height: 200px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 3em;
+    }
+
+    .restaurant-body {
+      padding: 20px;
+    }
+
+    .restaurant-name {
+      font-size: 1.5em;
+      color: #333;
+      margin-bottom: 10px;
+    }
+
+    .restaurant-desc {
+      color: #666;
+      margin-bottom: 15px;
+      line-height: 1.5;
+    }
+
+    .restaurant-stats {
+      display: flex;
+      gap: 15px;
+      margin-top: 15px;
+      padding-top: 15px;
+      border-top: 1px solid #eee;
+    }
+
+    .stat {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      color: #667eea;
+      font-weight: bold;
+    }
+
+    .stat-icon {
+      font-size: 1.2em;
+    }
+
+    .no-data {
+      text-align: center;
+      padding: 60px 20px;
+      background: white;
+      border-radius: 10px;
+    }
+
+    .no-data h2 {
+      color: #667eea;
+      margin-bottom: 10px;
+    }
+
+    .loading {
+      text-align: center;
+      padding: 60px;
+      font-size: 1.2em;
+      color: #667eea;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>All Restaurants</h1>
+      <a href="/" class="back-button">Back to Home</a>
+    </header>
+
+    <div id="restaurants-container" class="loading">
+      Loading restaurants...
+    </div>
+  </div>
+
+  <script>
+    async function loadRestaurants() {
+      const container = document.getElementById('restaurants-container');
+
+      try {
+        const response = await fetch('/api/restaurants');
+        const result = await response.json();
+
+        if (result.statusCode === 200 && result.data && result.data.length > 0) {
+          container.className = 'restaurants-grid';
+          container.innerHTML = result.data.map(restaurant => `
+            <div class="restaurant-card">
+              <div class="restaurant-image">
+                🍽️
+              </div>
+              <div class="restaurant-body">
+                <h2 class="restaurant-name">${restaurant.res_name}</h2>
+                <p class="restaurant-desc">${restaurant.desc || 'No description available'}</p>
+                <div class="restaurant-stats">
+                  <div class="stat">
+                    <span class="stat-icon">❤️</span>
+                    <span>${restaurant.total_likes || 0} Likes</span>
+                  </div>
+                  <div class="stat">
+                    <span class="stat-icon">⭐</span>
+                    <span>${restaurant.average_rating ? parseFloat(restaurant.average_rating).toFixed(1) : '0.0'}</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          `).join('');
+        } else {
+          container.className = 'no-data';
+          container.innerHTML = `
+            <h2>No Restaurants Found</h2>
+            <p>There are no restaurants in the database yet.</p>
+          `;
+        }
+      } catch (error) {
+        container.className = 'no-data';
+        container.innerHTML = `
+          <h2>Error Loading Restaurants</h2>
+          <p>${error.message}</p>
+        `;
+      }
+    }
+
+    loadRestaurants();
+  </script>
+</body>
+</html>
